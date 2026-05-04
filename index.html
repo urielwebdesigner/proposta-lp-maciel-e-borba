@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Proposta — Maciel & Borba Advogados</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A961;
+  --gold-l: #D9BA7F;
+  --gold-d: #8A6B2E;
+  --dark: #141414;
+  --dark2: #1C1C1C;
+  --dark3: #242424;
+  --dark4: #2C2C2C;
+  --offwhite: #F2EDE3;
+  --muted: #8A8478;
+  --text: #D8D2C8;
+  --radius: 10px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+}
+
+/* ─── LAYOUT PRINCIPAL ───────────────────────────── */
+.shell {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Divisor central */
+.shell::after {
+  content: '';
+  position: fixed;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    rgba(201,169,97,0.4) 20%,
+    rgba(201,169,97,0.4) 80%,
+    transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ─── COLUNA ESQUERDA — PROPOSTA ─────────────────── */
+.proposta {
+  background: #F4F4F2;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.proposta::-webkit-scrollbar { display: none; }
+
+/* ─── COLUNA DIREITA — LP PREVIEW ────────────────── */
+.lp-preview {
+  background: var(--dark);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.lp-preview::-webkit-scrollbar { display: none; }
+
+/* ─── PROPOSTA: HEADER ───────────────────────────── */
+.prop-header {
+  background: #EAEAE8;
+  padding: 28px 36px 24px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.prop-tag {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-d);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.prop-tag::before {
+  content: '';
+  display: block;
+  width: 24px; height: 1px;
+  background: var(--gold-d);
+}
+
+.prop-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: #1A1A1A;
+  line-height: 1.2;
+}
+.prop-header h1 em {
+  font-style: italic;
+  color: var(--gold-d);
+}
+
+/* ─── PROPOSTA: SEÇÕES ───────────────────────────── */
+.prop-body {
+  padding: 0 36px 48px;
+}
+
+.prop-section {
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  opacity: 0;
+  transform: translateY(16px);
+  animation: slideUp 0.5s ease forwards;
+}
+.prop-section:nth-child(1) { animation-delay: 0.1s; }
+.prop-section:nth-child(2) { animation-delay: 0.2s; }
+.prop-section:nth-child(3) { animation-delay: 0.3s; }
+.prop-section:nth-child(4) { animation-delay: 0.4s; }
+.prop-section:nth-child(5) { animation-delay: 0.5s; }
+.prop-section:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes slideUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.prop-section-label {
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-d);
+  margin-bottom: 10px;
+}
+
+.prop-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: #1A1A1A;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.prop-section h2 em { font-style: italic; color: var(--gold-d); }
+
+.prop-section p {
+  font-size: 12px;
+  color: #555550;
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+
+/* Cards de problema */
+.prob-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0;
+}
+.prob-card {
+  background: #FFFFFF;
+  border-radius: 7px;
+  padding: 14px;
+  border-top: 2px solid var(--gold);
+  transition: background 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+.prob-card:hover { background: #F9F9F7; }
+.prob-card .icon { font-size: 16px; margin-bottom: 6px; display: block; }
+.prob-card strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #1A1A1A;
+  margin-bottom: 4px;
+}
+.prob-card span {
+  font-size: 10px;
+  color: #666660;
+  line-height: 1.5;
+}
+
+/* Alert box */
+.alert-box {
+  background: #FFF9EE;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 7px 7px 0;
+  padding: 12px 14px;
+  font-size: 11px;
+  color: #333330;
+  line-height: 1.6;
+}
+.alert-box strong { color: #8A6B2E; font-weight: 500; }
+
+/* Benefícios */
+.ben-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+.ben-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background: #FFFFFF;
+  border-radius: 7px;
+  transition: background 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.ben-item:hover { background: #F9F9F7; }
+.ben-icon {
+  font-size: 15px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ben-text strong {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #1A1A1A;
+  margin-bottom: 2px;
+}
+.ben-text span {
+  font-size: 9.5px;
+  color: #666660;
+  line-height: 1.5;
+}
+
+/* Steps */
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 12px 0;
+}
+.step-row {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+}
+.step-row:last-child { border-bottom: none; }
+.step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: rgba(138,107,46,0.25);
+  line-height: 1;
+  min-width: 36px;
+  transition: color 0.3s;
+}
+.step-row:hover .step-num { color: var(--gold-d); }
+.step-content strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #1A1A1A;
+  margin-bottom: 3px;
+}
+.step-content span {
+  font-size: 10px;
+  color: #666660;
+  line-height: 1.5;
+}
+
+/* CTA */
+.cta-block {
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  border-top: 2px solid var(--gold);
+  margin-top: 8px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+}
+.cta-block p {
+  font-size: 11px;
+  color: #666660;
+  margin-bottom: 14px;
+}
+.btn-gold {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn-gold:hover { background: var(--gold-l); transform: translateY(-1px); }
+
+.creator-tag {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  font-size: 9px;
+  color: #888882;
+  letter-spacing: 0.08em;
+}
+.creator-tag strong { color: var(--gold-d); font-weight: 500; }
+
+/* ─── LP PREVIEW ─────────────────────────────────── */
+
+/* Badge preview */
+.lp-badge {
+  background: var(--dark3);
+  border: 1px solid rgba(201,169,97,0.2);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  text-align: center;
+  margin: 20px 24px 0;
+}
+
+/* Seções da LP */
+.lp-section {
+  padding: 32px 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  scroll-margin-top: 52px;
+}
+
+/* Hero LP */
+.lp-hero {
+  background: linear-gradient(135deg, var(--dark2) 0%, var(--dark) 100%);
+  padding: 36px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.lp-hero-content { position: relative; z-index: 2; }
+.lp-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(201,169,97,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.lp-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.lp-logo-area {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+.lp-logo-area span { color: var(--offwhite); }
+.lp-hero-tag {
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.lp-hero-tag::before { content: ''; display: block; width: 18px; height: 1px; background: var(--gold); }
+.lp-hero h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--offwhite);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.lp-hero h2 em { font-style: italic; color: var(--gold-l); }
+.lp-hero p {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 300px;
+  margin-bottom: 20px;
+}
+.lp-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.lp-btn-p {
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.lp-btn-p:hover { background: var(--gold-l); }
+.lp-btn-s {
+  border: 1px solid rgba(201,169,97,0.35);
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.lp-btn-s:hover { background: rgba(201,169,97,0.08); }
+
+/* Áreas LP */
+.lp-areas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+.lp-area-card {
+  background: var(--dark2);
+  border-radius: 8px;
+  padding: 16px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.lp-area-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+.lp-area-card:hover::after { width: 100%; }
+.lp-area-card:hover { background: var(--dark3); }
+.lp-area-icon { font-size: 18px; display: block; margin-bottom: 8px; }
+.lp-area-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--offwhite);
+  margin-bottom: 5px;
+}
+.lp-area-card p { font-size: 10px; color: var(--muted); line-height: 1.6; }
+
+/* Como funciona LP */
+.lp-steps-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 16px;
+}
+.lp-step {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.lp-step:last-child { border-bottom: none; }
+.lp-step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: rgba(201,169,97,0.15);
+  line-height: 1;
+  min-width: 44px;
+  transition: color 0.3s;
+}
+.lp-step:hover .lp-step-num { color: var(--gold); }
+.lp-step-content h3 {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--offwhite);
+  margin-bottom: 4px;
+}
+.lp-step-content p { font-size: 10px; color: var(--muted); line-height: 1.6; }
+
+/* Card de agendamento */
+.lp-sched-card {
+  background: var(--dark2);
+  border-radius: 8px;
+  border-top: 2px solid var(--gold);
+  padding: 18px;
+  margin-top: 16px;
+}
+.lp-sched-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--offwhite);
+  margin-bottom: 4px;
+}
+.lp-sched-card > p { font-size: 10px; color: var(--muted); margin-bottom: 14px; }
+.lp-sched-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.lp-sched-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--text);
+}
+.lp-sched-dot {
+  width: 5px; height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.lp-sched-btn {
+  display: block;
+  text-align: center;
+  border: 1px solid rgba(201,169,97,0.35);
+  color: var(--gold);
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.lp-sched-btn:hover { background: rgba(201,169,97,0.08); }
+
+/* Depoimentos LP */
+.lp-reviews-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+.lp-review {
+  background: var(--dark2);
+  border-radius: 8px;
+  padding: 16px;
+  transition: background 0.2s;
+}
+.lp-review:hover { background: var(--dark3); }
+.lp-review-stars { color: var(--gold); font-size: 11px; margin-bottom: 8px; }
+.lp-review-text { font-size: 10.5px; color: var(--text); line-height: 1.7; font-style: italic; margin-bottom: 10px; }
+.lp-review-author { font-size: 9px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Sobre LP */
+.lp-sobre-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+.lp-stat {
+  background: var(--dark2);
+  border-radius: 8px;
+  padding: 14px;
+}
+.lp-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.lp-stat-label { font-size: 9px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.lp-sobre-text { font-size: 11px; color: var(--muted); line-height: 1.75; margin-top: 14px; }
+
+/* CTA Final LP */
+.lp-cta-final {
+  background: var(--dark2);
+  text-align: center;
+  padding: 36px 28px 80px;
+}
+.lp-cta-final h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--offwhite);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.lp-cta-final h2 em { font-style: italic; color: var(--gold-l); }
+.lp-cta-final p { font-size: 11px; color: var(--muted); margin-bottom: 22px; line-height: 1.7; }
+.lp-cta-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.lp-cta-wa:hover { background: var(--gold-l); transform: translateY(-2px); }
+
+/* Botão flutuante */
+.float-wa {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px; height: 48px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(201,169,97,0.3);
+  z-index: 100;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.float-wa:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(201,169,97,0.45); }
+
+/* Labels das seções */
+.lp-section-label {
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.lp-section-label::before { content: ''; display: block; width: 18px; height: 1px; background: var(--gold); }
+
+.lp-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--offwhite);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.lp-section h2 em { font-style: italic; color: var(--gold-l); }
+.lp-section > p { font-size: 11px; color: var(--muted); line-height: 1.7; }
+
+/* ─── MOBILE ──────────────────────────────────────── */
+@media (max-width: 720px) {
+  .shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+  .shell::after { display: none; }
+  .proposta {
+    position: relative;
+    height: auto;
+    overflow-y: visible;
+  }
+  .prop-header, .lp-nav { position: relative; top: 0; }
+  .lp-section { scroll-margin-top: 0; }
+}
+
+/* ─── NOISE OVERLAY ───────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.35;
+}
+
+/* Scrollbar sync indicator */
+.scroll-indicator {
+  position: fixed;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 40px; height: 3px;
+  background: var(--gold);
+  z-index: 200;
+  opacity: 0;
+  transition: opacity 0.3s;
+  transform-origin: left;
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ═══════════════════════════════════════════
+       COLUNA ESQUERDA — PROPOSTA
+  ════════════════════════════════════════════ -->
+  <div class="proposta">
+
+    <div class="prop-header">
+      <p class="prop-tag">Proposta exclusiva</p>
+      <h1>Seu escritório merece uma <em>vitrine digital à altura.</em></h1>
+    </div>
+
+    <div class="prop-body">
+
+      <!-- O PROBLEMA -->
+      <div class="prop-section">
+        <p class="prop-section-label">O problema</p>
+        <h2>Clientes estão te encontrando — <em>mas indo embora.</em></h2>
+        <p>Quando alguém busca um advogado no Google ou clica no seu perfil do Instagram, o que encontra? Sem uma página clara, a resposta é simples: vai para outro escritório que facilitou o caminho.</p>
+
+        <div class="prob-cards">
+          <div class="prob-card">
+            <span class="icon">😕</span>
+            <strong>Sem direção</strong>
+            <span>O visitante não sabe como agendar ou qual é o próximo passo.</span>
+          </div>
+          <div class="prob-card">
+            <span class="icon">📵</span>
+            <strong>Sem identidade</strong>
+            <span>O link da bio leva para um Linktree genérico, sem personalidade.</span>
+          </div>
+          <div class="prob-card">
+            <span class="icon">🔍</span>
+            <strong>Invisível</strong>
+            <span>Sem site, o escritório não aparece nas buscas do Google.</span>
+          </div>
+          <div class="prob-card">
+            <span class="icon">📉</span>
+            <strong>Sem conversão</strong>
+            <span>Tráfego pago sem LP estruturada é dinheiro desperdiçado.</span>
+          </div>
+        </div>
+
+        <div class="alert-box">
+          Profissionais perdem clientes não por falta de qualidade —
+          <strong>mas por falta de estrutura digital.</strong>
+        </div>
+      </div>
+
+      <!-- A SOLUÇÃO -->
+      <div class="prop-section">
+        <p class="prop-section-label">A solução</p>
+        <h2>Uma Landing Page que trabalha <em>por você 24h.</em></h2>
+        <p>Ao lado você pode ver exatamente como ficaria a sua página — cada seção pensada para converter visitantes em clientes. Navegue pelo preview à direita.</p>
+      </div>
+
+      <!-- BENEFÍCIOS -->
+      <div class="prop-section">
+        <p class="prop-section-label">Benefícios</p>
+        <h2>O que sua LP faz <em>por você todo dia.</em></h2>
+
+        <div class="ben-list">
+          <div class="ben-item">
+            <span class="ben-icon">🔗</span>
+            <div class="ben-text">
+              <strong>Link da bio profissional</strong>
+              <span>Substitui o Linktree por uma página com sua identidade visual que converte.</span>
+            </div>
+          </div>
+          <div class="ben-item">
+            <span class="ben-icon">📱</span>
+            <div class="ben-text">
+              <strong>Mobile first</strong>
+              <span>Mais de 80% das buscas são no celular. Sua página é otimizada para isso.</span>
+            </div>
+          </div>
+          <div class="ben-item">
+            <span class="ben-icon">🔍</span>
+            <div class="ben-text">
+              <strong>Aparece no Google</strong>
+              <span>Com SEO local, você aparece para quem busca "advogado em Araranguá".</span>
+            </div>
+          </div>
+          <div class="ben-item">
+            <span class="ben-icon">🎯</span>
+            <div class="ben-text">
+              <strong>Pronta para tráfego pago</strong>
+              <span>Estrutura ideal para receber anúncios Google ou Meta e converter.</span>
+            </div>
+          </div>
+          <div class="ben-item">
+            <span class="ben-icon">🤝</span>
+            <div class="ben-text">
+              <strong>Secretária virtual 24h</strong>
+              <span>Explica o atendimento, direciona e agenda sem você precisar responder.</span>
+            </div>
+          </div>
+          <div class="ben-item">
+            <span class="ben-icon">✅</span>
+            <div class="ben-text">
+              <strong>Credibilidade instantânea</strong>
+              <span>Presença digital profissional desde o primeiro clique.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRÓXIMOS PASSOS -->
+      <div class="prop-section">
+        <p class="prop-section-label">Próximos passos</p>
+        <h2>Simples assim.</h2>
+
+        <div class="steps-list">
+          <div class="step-row">
+            <span class="step-num">01</span>
+            <div class="step-content">
+              <strong>Você me responde com interesse</strong>
+              <span>Sem compromisso nenhum. Só diga "quero saber mais".</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <span class="step-num">02</span>
+            <div class="step-content">
+              <strong>Faço um briefing rápido</strong>
+              <span>Algumas perguntas para personalizar tudo para o seu escritório.</span>
+            </div>
+          </div>
+          <div class="step-row">
+            <span class="step-num">03</span>
+            <div class="step-content">
+              <strong>Entrego sua LP no ar</strong>
+              <span>Pronta para receber clientes, responsiva e com sua identidade.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="prop-section" style="border-bottom: none;">
+        <div class="cta-block">
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#1A1A1A;margin-bottom:8px;">
+            Pronto para ter uma presença<br><em style="color:var(--gold-d);font-style:italic;">digital que converte?</em>
+          </h2>
+          <p>Leva menos de 2 minutos para ver o preview ao lado.<br>Se fizer sentido, a gente conversa.</p>
+          <a href="https://wa.me/5548999999999" class="btn-gold">💬 Falar pelo WhatsApp</a>
+          <div class="creator-tag">
+            Proposta elaborada por <strong>Uriel Amaral</strong> · Especialista em Landing Pages · <strong>@web.uriel</strong>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /proposta -->
+
+
+  <!-- ═══════════════════════════════════════════
+       COLUNA DIREITA — LP PREVIEW
+  ════════════════════════════════════════════ -->
+  <div class="lp-preview" id="lp">
+
+    <span class="lp-badge">Preview da Landing Page</span>
+
+    <!-- HERO -->
+    <div class="lp-hero" id="hero">
+      <div class="lp-hero-content">
+        <div class="lp-hero-top">
+          <div class="lp-logo-area">Maciel <span>&amp;</span> Borba</div>
+          <a href="#cta" class="lp-btn-p" style="font-size:8px;padding:8px 14px;">Agendar</a>
+        </div>
+        <p class="lp-hero-tag">Advocacia Criminal & Família · Araranguá, SC</p>
+        <h2>Sua causa merece <em>defesa à altura.</em></h2>
+        <p>Atendimento especializado, presencial ou online, com dedicação total a cada caso. Porque cada detalhe importa.</p>
+        <div class="lp-btns">
+          <a href="#" class="lp-btn-p">Falar com Advogado →</a>
+          <a href="#areas" class="lp-btn-s">Nossas áreas</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ÁREAS -->
+    <div class="lp-section" id="areas">
+      <p class="lp-section-label">Especialidades</p>
+      <h2>Atuamos onde <em>você mais precisa.</em></h2>
+      <div class="lp-areas-grid">
+        <div class="lp-area-card">
+          <span class="lp-area-icon">⚖️</span>
+          <h3>Direito Criminal</h3>
+          <p>Defesa técnica em flagrantes, habeas corpus e audiências de custódia. Agilidade nos momentos mais críticos.</p>
+        </div>
+        <div class="lp-area-card">
+          <span class="lp-area-icon">👨‍👩‍👧</span>
+          <h3>Direito de Família</h3>
+          <p>Divórcio, guarda, pensão alimentícia e inventário. Solução célere e menos desgastante.</p>
+        </div>
+        <div class="lp-area-card">
+          <span class="lp-area-icon">💻</span>
+          <h3>Consulta Online</h3>
+          <p>Atendimento por videoconferência com a mesma qualidade do presencial. Onde você estiver.</p>
+        </div>
+        <div class="lp-area-card">
+          <span class="lp-area-icon">📋</span>
+          <h3>Orientação Jurídica</h3>
+          <p>Uma orientação preventiva pode evitar problemas maiores. Consulte antes de decidir.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMO FUNCIONA -->
+    <div class="lp-section" id="como" style="background:var(--dark2);">
+      <p class="lp-section-label">Processo</p>
+      <h2>Como funciona <em>o atendimento.</em></h2>
+      <div class="lp-steps-grid">
+        <div class="lp-step">
+          <span class="lp-step-num">01</span>
+          <div class="lp-step-content">
+            <h3>Entre em contato</h3>
+            <p>Envie uma mensagem pelo WhatsApp descrevendo brevemente sua situação. Retornamos rapidamente.</p>
+          </div>
+        </div>
+        <div class="lp-step">
+          <span class="lp-step-num">02</span>
+          <div class="lp-step-content">
+            <h3>Consulta inicial</h3>
+            <p>Apresente seu caso — presencial ou por videoconferência. Analisamos e orientamos com clareza.</p>
+          </div>
+        </div>
+        <div class="lp-step">
+          <span class="lp-step-num">03</span>
+          <div class="lp-step-content">
+            <h3>Estratégia e defesa</h3>
+            <p>Definimos a melhor estratégia jurídica e atuamos com dedicação total até a resolução.</p>
+          </div>
+        </div>
+      </div>
+      <div class="lp-sched-card">
+        <h3>Agende sua consulta</h3>
+        <p>Presencial ou online, em horário flexível</p>
+        <div class="lp-sched-items">
+          <div class="lp-sched-item"><div class="lp-sched-dot"></div>Consulta presencial em Araranguá</div>
+          <div class="lp-sched-item"><div class="lp-sched-dot"></div>Consulta por videoconferência</div>
+          <div class="lp-sched-item"><div class="lp-sched-dot"></div>Segunda a sexta, horário flexível</div>
+          <div class="lp-sched-item"><div class="lp-sched-dot"></div>Urgências atendidas com prioridade</div>
+        </div>
+        <a href="#" class="lp-sched-btn">Falar pelo WhatsApp →</a>
+      </div>
+    </div>
+
+    <!-- DEPOIMENTOS -->
+    <div class="lp-section" id="depoi">
+      <p class="lp-section-label">Depoimentos</p>
+      <h2>O que dizem <em>nossos clientes.</em></h2>
+      <p>Avaliações reais do Google — ★ 5,0</p>
+      <div class="lp-reviews-grid">
+        <div class="lp-review">
+          <div class="lp-review-stars">★★★★★</div>
+          <p class="lp-review-text">"Fui muito bem atendido desde o primeiro contato. Explicaram tudo com clareza e me passaram muita segurança durante todo o processo."</p>
+          <p class="lp-review-author">Cliente · Direito Criminal</p>
+        </div>
+        <div class="lp-review">
+          <div class="lp-review-stars">★★★★★</div>
+          <p class="lp-review-text">"Profissionais dedicados e atenciosos. Resolveram meu caso de divórcio de forma tranquila e rápida. Recomendo sem hesitar."</p>
+          <p class="lp-review-author">Cliente · Direito de Família</p>
+        </div>
+        <div class="lp-review">
+          <div class="lp-review-stars">★★★★★</div>
+          <p class="lp-review-text">"Atendimento humano e eficiente. Senti que meu caso era tratado com o cuidado e a seriedade que merecia. Gratidão enorme."</p>
+          <p class="lp-review-author">Cliente · Consultoria Jurídica</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOBRE -->
+    <div class="lp-section" id="sobre" style="background:var(--dark2);">
+      <p class="lp-section-label">O Escritório</p>
+      <h2>Maciel & Borba <em>Advogados.</em></h2>
+      <div class="lp-sobre-grid">
+        <div class="lp-stat"><div class="lp-stat-num">5★</div><div class="lp-stat-label">Nota Google</div></div>
+        <div class="lp-stat"><div class="lp-stat-num">2</div><div class="lp-stat-label">Especialidades</div></div>
+        <div class="lp-stat"><div class="lp-stat-num">100%</div><div class="lp-stat-label">Online disponível</div></div>
+        <div class="lp-stat"><div class="lp-stat-num">SC</div><div class="lp-stat-label">Araranguá e região</div></div>
+      </div>
+      <p class="lp-sobre-text">Somos especializados em Direito Criminal e de Família, com sede em Araranguá, SC. Cada cliente merece atenção personalizada e defesa à altura do seu caso — presencialmente ou 100% online.</p>
+    </div>
+
+    <!-- CTA FINAL -->
+    <div class="lp-cta-final" id="cta">
+      <p class="lp-section-label" style="justify-content:center;margin-bottom:12px;">Fale conosco</p>
+      <h2>Precisa de um <em>advogado de confiança?</em></h2>
+      <p>Entre em contato agora. Respondemos com agilidade.<br>A primeira orientação é simples e sem compromisso.</p>
+      <a href="https://wa.me/5548999999999" class="lp-cta-wa">💬 Falar pelo WhatsApp</a>
+    </div>
+
+  </div><!-- /lp-preview -->
+
+</div><!-- /shell -->
+
+<!-- Botão flutuante WhatsApp -->
+<a href="https://wa.me/5548999999999" class="float-wa" title="WhatsApp">💬</a>
+
+<script>
+// scroll suave para seções internas se necessário
+</script>
+</body>
+</html>
